@@ -5,16 +5,19 @@ namespace Game
 {
     public class Player : MonoBehaviour
     {
-        [SerializeField] private float speed;
-
-        private void Start()
+        private void Awake()
         {
-            transform.position = new Vector3(-5f, Random.Range(-5f, 5f), 0f);
+            DontDestroyOnLoad(gameObject);
+            NetManager.OnGameStarted += HandleGameStart;
         }
 
-        void Update()
+        private void HandleGameStart()
         {
-            transform.position += new Vector3(Keyboard.current.dKey.isPressed ? speed : 0f, 0f) * Time.deltaTime;
+            
         }
+
+
+
+        
     }
 }

@@ -63,6 +63,9 @@ namespace Game
                 if (!string.IsNullOrEmpty(bobcat))
                 {
                     SteamAPICall_t call = SteamMatchmaking.JoinLobby(lobbyId);
+                    //NetManager.singleton.networkAddress = SteamMatchmaking.GetLobbyDate(lobbyId, "HostAddress");
+                    //NetManager.singleton.StartClient();
+
                     Debug.Log("Joining lobby: " + lobbyName);
                     return;
                 }

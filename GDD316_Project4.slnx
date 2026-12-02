@@ -1,4 +1,5 @@
 ﻿<Solution>
+  <Project Path="Mirror.Transports.csproj" />
   <Project Path="Unity.Mirror.CodeGen.csproj" />
   <Project Path="com.rlabrecque.steamworks.net.csproj" />
   <Project Path="Edgegap.csproj" />
@@ -10,7 +11,6 @@
   <Project Path="SimpleWebTransport.csproj" />
   <Project Path="FizzySteamworks.csproj" />
   <Project Path="Mirror.Authenticators.csproj" />
-  <Project Path="Mirror.Transports.csproj" />
   <Project Path="EncryptionTransportEditor.csproj" />
   <Project Path="com.rlabrecque.steamworks.net.editor.csproj" />
   <Project Path="Telepathy.csproj" />
