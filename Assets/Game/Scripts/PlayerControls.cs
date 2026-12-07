@@ -8,7 +8,7 @@ namespace Game
     {
         private void Update()
         {
-            if (!isLocalPlayer) return;
+            //if (!isLocalPlayer) return;
 
 
         }

@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
   sceneId: 0
   _assetId: 1961937732
-  serverOnly: 1
+  serverOnly: 0
   visibility: 0
   hasSpawned: 0
 --- !u!114 &-7422375433129393700
@@ -97,4 +97,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 788d6103b21c9764b9e0a446b6337983, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Player
-  speed: 0
