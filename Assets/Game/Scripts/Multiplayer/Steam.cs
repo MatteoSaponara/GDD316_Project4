@@ -34,7 +34,7 @@ namespace Game
             createLobbyButton.interactable = false;
             getLobbyListButton.interactable = false;
             Debug.Log(SteamManager.Initialized ?
-                "Steam init success. Hello " + SteamFriends.GetPersonaName() + " - Friends: " + SteamFriends.GetFriendCount(EFriendFlags.k_EFriendFlagAll) :
+                "Steam init success. Hello " + SteamFriends.GetPersonaName() :
                 "Steam init failed. Log into Steam and try again.");
 
             // wait for init
@@ -104,6 +104,7 @@ namespace Game
                 return;
             }
 
+            // Print out lobby info
             for (int i = 0; i < callback.m_nLobbiesMatching; i++)
             {
                 // csteamid is used to ID lobbies and players on Steam
@@ -155,21 +156,23 @@ namespace Game
                 return;
             }
 
-            CSteamID lobbyID = new CSteamID(callback.m_ulSteamIDLobby);
-            Debug.Log($"Lobby created successfully! Lobby ID: {lobbyID}");
+            activeLobbyId = new CSteamID(callback.m_ulSteamIDLobby);
+            Debug.Log($"Lobby created successfully! Lobby ID: {activeLobbyId}");
 
             // Set the custom display name
-            SteamMatchmaking.SetLobbyData(lobbyID, "name", SteamFriends.GetPersonaName() + "'s Lobby");
+            SteamMatchmaking.SetLobbyData(activeLobbyId, "name", SteamFriends.GetPersonaName() + "'s Lobby");
 
             // Required for Mirror + FizzySteamworks: Store host's Steam 64-bit ID so joiners can connect
             string hostSteamID = SteamUser.GetSteamID().ToString();
-            SteamMatchmaking.SetLobbyData(lobbyID, "HostAddress", hostSteamID);
+            SteamMatchmaking.SetLobbyData(activeLobbyId, "HostAddress", hostSteamID);
 
             // Add custom "bobcat" data to find Bobcat servers
-            SteamMatchmaking.SetLobbyData(lobbyID, "bobcat", "Yes");
+            SteamMatchmaking.SetLobbyData(activeLobbyId, "bobcat", "Yes");
 
             // Start Host
-            NetworkManager.singleton.StartHost();
+            NetManager.singleton.StartHost();
+
+            OnLobbyJoin?.Invoke();
         }
 
         private void JoinLobby(CSteamID lobbyid)

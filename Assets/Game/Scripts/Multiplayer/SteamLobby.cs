@@ -226,7 +226,7 @@ namespace Game
         public void StartGame()
         {
             SteamMatchmaking.SetLobbyJoinable(steamManager.ActiveLobbyId, false);
-            NetManager.singleton.ServerChangeScene("Game");
+            NetManager.singleton.ServerChangeScene("Project 4");
             gameObject.SetActive(false);
         }
     }
