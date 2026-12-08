@@ -66,8 +66,7 @@ namespace Game
         {
             base.OnStartServer();
 
-            // Players survive the scene change (DontDestroyOnLoad), so their
-            // OnStartServer already ran in the menu. We collect them here instead.
+            // Adds players to list
             foreach (NetworkConnectionToClient conn in NetworkServer.connections.Values)
             {
                 if (conn.identity == null) continue;
@@ -163,6 +162,16 @@ namespace Game
         {
             winner = winningMark;
             isGameOver = true;
+
+            // Give the round to whoever had the winning mark (nobody on a draw).
+            if (winningMark == Mark.None) return;
+            foreach (Player player in players)
+            {
+                if (player.Mark == winningMark)
+                {
+                    player.AddWin();
+                }
+            }
         }
 
         private bool HasWon(Mark mark)
@@ -205,6 +214,7 @@ namespace Game
             }
         }
 
+        // Invokes state change 
         private void OnCurrentMarkChanged(Mark oldValue, Mark newValue) => OnStateChanged?.Invoke();
         private void OnGameOverChanged(bool oldValue, bool newValue) => OnStateChanged?.Invoke();
         private void OnWinnerChanged(Mark oldValue, Mark newValue) => OnStateChanged?.Invoke();

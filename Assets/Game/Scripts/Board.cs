@@ -24,6 +24,8 @@ namespace Game
         [SerializeField] private TMP_Text roundText;
         [SerializeField] private TMP_Text p1Text;
         [SerializeField] private TMP_Text p2Text;
+        [SerializeField] private TMP_Text p1WinsText;
+        [SerializeField] private TMP_Text p2WinsText;
 
         [Header("Marks")]
         [SerializeField] private Sprite xSprite;
@@ -60,10 +62,6 @@ namespace Game
 
         private void Update()
         {
-            // The GameManager and local player can show up in either order after
-            // the scene loads, and their first values may arrive without a hook
-            // firing. So until both exist, keep checking, then draw once.
-            // After that, events handle everything.
             if (hasDrawnWithEverything) return;
 
             if (GameManager.Instance != null && GetLocalPlayer() != null)
@@ -72,8 +70,6 @@ namespace Game
                 Refresh();
             }
         }
-
-        // ---------- Input ----------
 
         private void HandleCellClicked(int index)
         {
@@ -96,7 +92,6 @@ namespace Game
             if (local != null) local.CmdRequestRematch();
         }
 
-        // ---------- Drawing ----------
 
         private void Refresh()
         {
@@ -106,7 +101,6 @@ namespace Game
             RefreshPlayerLabels();
             roundText.text = game != null && game.RoundNumber > 0 ? $"Round {game.RoundNumber}" : "";
 
-            // Not everything has arrived yet.
             if (game == null || local == null || !game.HasBoard || local.Mark == Mark.None)
             {
                 foreach (Cell cell in cells) cell.Show(null, Color.white);
@@ -142,11 +136,16 @@ namespace Game
 
         private void RefreshPlayerLabels()
         {
-            p1Text.text = LabelFor(FindPlayer(1), "Player 1");
-            p2Text.text = LabelFor(FindPlayer(2), "Player 2");
+            Player p1 = FindPlayer(1);
+            Player p2 = FindPlayer(2);
+
+            p1Text.text = LabelFor(p1, "Player 1");
+            p2Text.text = LabelFor(p2, "Player 2");
+
+            p1WinsText.text = $"Wins: {(p1 != null ? p1.Wins : 0)}";
+            p2WinsText.text = $"Wins: {(p2 != null ? p2.Wins : 0)}";
         }
 
-        // e.g. "Matteo  X" with the mark in its colour.
         private string LabelFor(Player player, string fallback)
         {
             if (player == null) return fallback;

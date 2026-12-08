@@ -109,7 +109,7 @@ namespace Game
                 string senderName = SteamFriends.GetFriendPersonaName(senderID);
                 if (senderName == SteamFriends.GetPersonaName())
                 {
-                    senderName = $"<color=orange>{senderName}</color>";
+                    senderName = $"<color=white>{senderName}</color>";
                 }
 
                 //Debug.Log($"[Lobby Chat] {senderName}: {message}");
@@ -190,7 +190,7 @@ namespace Game
                 CSteamID memberID = SteamMatchmaking.GetLobbyMemberByIndex(steamManager.ActiveLobbyId, i);
                 string memberName = SteamFriends.GetFriendPersonaName(memberID);
                 string ready = SteamMatchmaking.GetLobbyMemberData(steamManager.ActiveLobbyId, memberID, "ready");
-                string readyStr = (ready == "Yes") ? "<color=green><sup>READY</sup></color>" : "";
+                string readyStr = (ready == "Yes") ? "<color=green>READY</color>" : "";
                 membersListText.text += $"  {i + 1}. {memberName}  {readyStr}\n";
                 if (ready != "Yes") allReady = false;
             }

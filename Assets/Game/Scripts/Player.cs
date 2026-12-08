@@ -26,8 +26,13 @@ namespace Game
         [SyncVar(hook = nameof(OnNumberChanged))]
         private int playerNumber;
 
+        // Rounds this player has won. Lives on the Player so it survives rematches.
+        [SyncVar(hook = nameof(OnWinsChanged))]
+        private int wins;
+
         public Mark Mark => mark;
         public int PlayerNumber => playerNumber;
+        public int Wins => wins;
         public string PlayerName => string.IsNullOrEmpty(playerName) ? $"Player {playerNumber}" : playerName;
 
         private void Awake()
@@ -69,6 +74,12 @@ namespace Game
         public void SetPlayerNumber(int number)
         {
             playerNumber = number;
+        }
+
+        [Server]
+        public void AddWin()
+        {
+            wins++;
         }
 
         [Server]
@@ -117,5 +128,6 @@ namespace Game
 
         private void OnNameChanged(string oldName, string newName) => OnPlayerInfoChanged?.Invoke();
         private void OnNumberChanged(int oldNumber, int newNumber) => OnPlayerInfoChanged?.Invoke();
+        private void OnWinsChanged(int oldWins, int newWins) => OnPlayerInfoChanged?.Invoke();
     }
 }
