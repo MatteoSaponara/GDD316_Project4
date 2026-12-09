@@ -9,11 +9,9 @@ namespace Game
     public class Player : NetworkBehaviour
     {
         public static event Action OnLocalMarkChanged;
-
-        // Fires when any player's name, number or mark changes (used by the P1/P2 labels).
         public static event Action OnPlayerInfoChanged;
 
-        // Every player object on this client, so the UI can find P1 and P2.
+        // List of players
         public static readonly List<Player> All = new List<Player>();
 
         [SyncVar(hook = nameof(OnMarkChanged))]
@@ -22,11 +20,11 @@ namespace Game
         [SyncVar(hook = nameof(OnNameChanged))]
         private string playerName;
 
-        // 1 = host, 2 = the player who joined. Set by NetManager when the player is added.
+        // 1 = host, 2 = the player who joined.
         [SyncVar(hook = nameof(OnNumberChanged))]
         private int playerNumber;
 
-        // Rounds this player has won. Lives on the Player so it survives rematches.
+        // How many rounds the player has won
         [SyncVar(hook = nameof(OnWinsChanged))]
         private int wins;
 
@@ -37,7 +35,6 @@ namespace Game
 
         private void Awake()
         {
-            // The player is spawned in the menu, so keep it alive when the game scene loads.
             DontDestroyOnLoad(gameObject);
         }
 
@@ -59,7 +56,6 @@ namespace Game
         {
             base.OnStartLocalPlayer();
 
-            // Only this client knows its own Steam name, so send it to the server.
             string myName = SteamManager.Initialized ? SteamFriends.GetPersonaName() : "";
             CmdSetName(myName);
         }
@@ -110,7 +106,6 @@ namespace Game
         {
             base.OnStopServer();
 
-            // Runs when this player disconnects and its object is destroyed.
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.RemovePlayer(this);

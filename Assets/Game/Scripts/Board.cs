@@ -77,8 +77,6 @@ namespace Game
             Player local = GetLocalPlayer();
             if (game == null || local == null || !game.HasBoard) return;
 
-            // Client-side check, only to skip pointless messages.
-            // The server checks again for real.
             if (game.IsGameOver) return;
             if (local.Mark != game.CurrentMark) return;
             if (game.GetCell(index) != Mark.None) return;
@@ -92,7 +90,7 @@ namespace Game
             if (local != null) local.CmdRequestRematch();
         }
 
-
+        // Refreshes the board to its current state
         private void Refresh()
         {
             GameManager game = GameManager.Instance;
@@ -120,6 +118,7 @@ namespace Game
             boardGroup.interactable = myTurn;
             rematchButton.gameObject.SetActive(game.IsGameOver);
 
+            // Game state
             if (game.IsGameOver)
             {
                 if (game.Winner == Mark.None) statusText.text = "Draw!";
